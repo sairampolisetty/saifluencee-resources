@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="All saifluencee resources in one place. No need to comment, just search and open.">
+<link rel="icon" href="data:,">
+<title>Saifluencee Resources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#e7eaf3; --surface:#e7eaf3; --surface2:#eef0f7;
+  --ink:#23263a; --muted:#6b708c; --accent:#6c4cf1; --accent2:#ff5a8a;
+  --shadow-dark:rgba(163,170,199,.55); --shadow-light:rgba(255,255,255,.95);
+  --inset-dark:rgba(163,170,199,.45); --inset-light:rgba(255,255,255,.9);
+  --chip-ink:#4a4f6e;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#202334; --surface:#202334; --surface2:#262a3f;
+    --ink:#eef0ff; --muted:#a6abc6; --accent:#9b84ff; --accent2:#ff7aa5;
+    --shadow-dark:rgba(10,11,20,.65); --shadow-light:rgba(255,255,255,.07);
+    --inset-dark:rgba(10,11,20,.6); --inset-light:rgba(255,255,255,.06);
+    --chip-ink:#c6cae6;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 56px}
+@media(min-width:720px){.wrap{padding:44px 28px 72px}}
+
+/* ---------- neumorphic primitives ---------- */
+.raised{background:var(--surface);border-radius:26px;box-shadow:10px 10px 22px var(--shadow-dark),-10px -10px 22px var(--shadow-light)}
+.inset{background:var(--surface);border-radius:18px;box-shadow:inset 6px 6px 12px var(--inset-dark),inset -6px -6px 12px var(--inset-light)}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:14px 6px 6px}
+.avatar{
+  width:92px;height:92px;margin:0 auto 18px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--surface2),var(--surface));
+  box-shadow:12px 12px 24px var(--shadow-dark),-12px -12px 24px var(--shadow-light);
+}
+.avatar span{
+  width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+  font-family:Sora,sans-serif;font-weight:800;font-size:30px;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:inset 3px 3px 8px rgba(255,255,255,.35),inset -4px -4px 10px rgba(0,0,0,.22),6px 8px 16px var(--shadow-dark);
+}
+.handle{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-family:Sora,sans-serif;font-size:clamp(34px,8vw,56px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:clamp(16px,4vw,19px);color:var(--muted);max-width:560px;margin:0 auto;line-height:1.55}
+.tagline strong{color:var(--ink)}
+.telugu{margin:12px auto 0;font-size:15px;font-weight:600;color:var(--chip-ink)}
+.socials{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.social-btn{
+  display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 22px;
+  border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--ink);
+  background:var(--surface);box-shadow:7px 7px 15px var(--shadow-dark),-7px -7px 15px var(--shadow-light);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.social-btn:active{box-shadow:inset 5px 5px 11px var(--inset-dark),inset -5px -5px 11px var(--inset-light);transform:translateY(1px)}
+@media(hover:hover){.social-btn:hover{transform:translateY(-2px)}}
+.social-btn svg{width:20px;height:20px;flex:none}
+.social-btn.ig svg{color:var(--accent2)} .social-btn.yt svg{color:#ff3b30}
+
+/* ---------- search ---------- */
+.search-shell{margin:34px auto 0;max-width:680px}
+.searchbox{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:999px}
+.searchbox svg{width:22px;height:22px;color:var(--muted);flex:none}
+.searchbox input{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  font-size:17px;font-weight:600;min-height:48px;
+}
+.searchbox input::placeholder{color:var(--muted);font-weight:500}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.clear-btn{
+  flex:none;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;
+  display:none;place-items:center;color:var(--muted);background:var(--surface);
+  box-shadow:5px 5px 11px var(--shadow-dark),-5px -5px 11px var(--shadow-light);
+}
+.clear-btn.show{display:grid}
+.clear-btn svg{width:18px;height:18px}
+.search-hint{text-align:center;color:var(--muted);font-size:13.5px;margin:14px 0 0}
+.search-hint b{color:var(--chip-ink)}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 8px}
+.chip{
+  min-height:48px;padding:11px 22px;border:0;border-radius:999px;cursor:pointer;
+  font-weight:700;font-size:15px;color:var(--chip-ink);background:var(--surface);
+  box-shadow:6px 6px 13px var(--shadow-dark),-6px -6px 13px var(--shadow-light);
+  transition:transform .15s ease,color .15s ease;
+}
+.chip:active{transform:translateY(1px)}
+.chip[aria-pressed="true"]{
+  color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:inset 3px 3px 8px rgba(255,255,255,.3),inset -4px -4px 9px rgba(0,0,0,.2),6px 8px 15px var(--shadow-dark);
+}
+.count{text-align:center;color:var(--muted);font-size:14px;font-weight:600;margin:18px 0 22px}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:22px;perspective:1200px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}.card.featured{grid-column:span 2}}
+.card{
+  padding:24px;display:flex;flex-direction:column;gap:12px;
+  transform-style:preserve-3d;will-change:transform;
+  transition:box-shadow .25s ease;
+}
+.card.hidden{display:none}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.icon-well{
+  width:58px;height:58px;flex:none;border-radius:19px;display:grid;place-items:center;
+  background:var(--surface);
+  box-shadow:inset 5px 5px 11px var(--inset-dark),inset -5px -5px 11px var(--inset-light);
+  transform:translateZ(28px);
+}
+.icon-well svg{width:27px;height:27px}
+.icon-well.purple{color:var(--accent)} .icon-well.pink{color:var(--accent2)}
+.icon-well.red{color:#ff3b30} .icon-well.blue{color:#2f7bff} .icon-well.teal{color:#0aa79a}
+.tag{
+  font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--chip-ink);padding:8px 13px;border-radius:999px;white-space:nowrap;
+  box-shadow:inset 4px 4px 8px var(--inset-dark),inset -4px -4px 8px var(--inset-light);
+}
+.card h2{font-family:Sora,sans-serif;font-size:19px;line-height:1.3;margin:2px 0 0;font-weight:700;transform:translateZ(18px)}
+.card p.desc{color:var(--muted);font-size:15px;line-height:1.55;margin:0;flex:1}
+.prompt-text{
+  padding:16px 18px;font-size:14px;line-height:1.6;color:var(--chip-ink);
+}
+.card-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;
+  font-weight:700;font-size:15px;text-decoration:none;flex:1;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-open{
+  color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:inset 3px 3px 8px rgba(255,255,255,.3),inset -4px -4px 9px rgba(0,0,0,.2),6px 8px 16px var(--shadow-dark);
+}
+.btn-copy{
+  color:var(--ink);background:var(--surface);
+  box-shadow:6px 6px 13px var(--shadow-dark),-6px -6px 13px var(--shadow-light);
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+.btn.copied{color:#0a9d6e}
+
+/* ---------- empty / footer ---------- */
+.empty{display:none;text-align:center;padding:44px 24px;max-width:520px;margin:6px auto 0}
+.empty.show{display:block}
+.empty h2{font-family:Sora,sans-serif;margin:0 0 8px;font-size:21px}
+.empty p{color:var(--muted);margin:0 0 20px;line-height:1.55}
+footer{margin-top:52px;text-align:center;padding:34px 22px}
+footer .f-title{font-family:Sora,sans-serif;font-weight:700;font-size:19px;margin:0 0 6px}
+footer p{color:var(--muted);margin:0 auto 20px;max-width:460px;line-height:1.55;font-size:15px}
+footer .socials{margin-top:0}
+
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="avatar" aria-hidden="true"><span>S</span></div>
+    <p class="handle">@saifluencee</p>
+    <h1>All my resources<br><span class="grad">in one place.</span></h1>
+    <p class="tagline">No need to comment for a link. <strong>Just search and open.</strong> Every prompt, AI tool and video from my reels, right here.</p>
+    <p class="telugu">Anni resources okka chota — search chesi open cheyandi.</p>
+    <div class="socials">
+      <a class="social-btn ig" href="https://www.instagram.com/saifluencee/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        Follow on Instagram
+      </a>
+      <a class="social-btn yt" href="https://youtube.com/@tech_with_sairamm" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+        Subscribe on YouTube
+      </a>
+    </div>
+  </header>
+
+  <div class="search-shell">
+    <div class="searchbox inset">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+      <input id="search" type="search" placeholder="Search prompts, tools, videos…" aria-label="Search resources" autocomplete="off">
+      <button class="clear-btn" id="clearBtn" type="button" aria-label="Clear search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="search-hint">Try <b>prompt</b>, <b>Codex</b>, <b>video</b> or <b>free AI</b></p>
+  </div>
+
+  <nav class="chips" aria-label="Filter by category">
+    <button class="chip" type="button" data-filter="All" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-filter="Prompts" aria-pressed="false">Prompts</button>
+    <button class="chip" type="button" data-filter="AI Tools" aria-pressed="false">AI Tools</button>
+    <button class="chip" type="button" data-filter="Videos" aria-pressed="false">Videos</button>
+    <button class="chip" type="button" data-filter="Guides" aria-pressed="false">Guides</button>
+  </nav>
+
+  <p class="count" id="count" role="status"></p>
+
+  <section class="grid" id="grid" aria-label="Resources"></section>
+
+  <div class="empty raised" id="empty">
+    <h2>Nothing found</h2>
+    <p id="emptyText">No resource matches that search yet. Try a shorter word, or see everything again.</p>
+    <button class="btn btn-open" id="resetBtn" type="button" style="flex:none">Show all resources</button>
+  </div>
+
+  <footer class="raised">
+    <p class="f-title">New reel, new resource.</p>
+    <p>Telugu tech and AI, made simple. Follow <strong>@saifluencee</strong> on Instagram and subscribe on YouTube so you never miss the next one.</p>
+    <div class="socials">
+      <a class="social-btn ig" href="https://www.instagram.com/saifluencee/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        @saifluencee
+      </a>
+      <a class="social-btn yt" href="https://youtube.com/@tech_with_sairamm" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+        @tech_with_sairamm
+      </a>
+    </div>
+  </footer>
+</main>
+
+<script>
+var PROMPT_TEXT = "Analyse my Instagram profile @saifluencee. I post Telugu tech and AI reels for Indian audience. Check my bio, profile picture, reel topics, hooks, captions and posting style. Tell me 3 mistakes I am making, my 3 content pillars with percentage, and 15 reel topics with strong first 2 second hooks for the next 15 days. Give topics that normal people will save and share, not only tech people.";
+
+var ICONS = {
+  prompt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3Z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg>',
+  video:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>',
+  code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16"/></svg>',
+  scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.6 3.6 0 0 0 5 0L5 6Zm14 0-2.5 6a3.6 3.6 0 0 0 5 0L19 6Z"/></svg>',
+  laptop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19.5h19"/></svg>',
+  film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M3 15h18M8 4.5v15M16 4.5v15"/></svg>',
+  plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 3 11l1.5-1.5L11 11l4.2-6.2c.8-1.2 2.8-1 2.6.5L16 12l4 1.5L18.5 15 14 13.5l-2 3.5-1.5-.5.5-3h-.5Z"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'
+};
+
+var RESOURCES = [
+  {title:"Meta AI Instagram Analysis Prompt", category:"Prompts", icon:"prompt", tone:"purple", featured:true,
+   desc:"Paste this in Meta AI. It checks your profile, finds 3 mistakes and gives 15 reel topics with strong hooks.",
+   keywords:"meta ai instagram prompt analyse profile growth followers content plan hooks copy",
+   prompt:PROMPT_TEXT},
+  {title:"How I Built a 3D Website Using Codex", category:"Videos", icon:"video", tone:"red",
+   desc:"Watch how I made a full 3D website with Codex, step by step in one Short.",
+   keywords:"codex 3d website build coding ai short youtube",
+   url:"https://youtube.com/shorts/AhgtcyHzyoY"},
+  {title:"I Built a 3D Website for My Parents Using AI", category:"Videos", icon:"video", tone:"pink",
+   desc:"A 3D website I built for my parents with AI. See how it turned out.",
+   keywords:"3d website parents ai build family short youtube",
+   url:"https://youtube.com/shorts/KL8ebjxdz1s"},
+  {title:"Skydive Finally Launched on Windows", category:"Videos", icon:"video", tone:"blue",
+   desc:"ChatGPT Skydive is now on Windows. Claim one month of ChatGPT Plus free, if you are eligible.",
+   keywords:"skydive windows chatgpt plus free openai launch short youtube",
+   url:"https://youtube.com/shorts/jbRBgtm4KF4"},
+  {title:"My Parents' First Flight, Hyderabad to Shirdi", category:"Videos", icon:"plane", tone:"teal",
+   desc:"My parents' first ever flight, from Hyderabad to Shirdi. A special family moment.",
+   keywords:"parents first flight hyderabad shirdi family travel short youtube",
+   url:"https://youtube.com/shorts/Jdk6nmnPtOQ"},
+  {title:"ChatGPT", category:"AI Tools", icon:"chat", tone:"teal",
+   desc:"Ask questions, write, learn and plan. The AI assistant most people start with.",
+   keywords:"chatgpt openai ai chat free assistant gpt",
+   url:"https://chatgpt.com"},
+  {title:"Claude", category:"AI Tools", icon:"spark", tone:"pink",
+   desc:"Great for long writing, coding help and careful, clear answers.",
+   keywords:"claude anthropic ai chat writing coding free",
+   url:"https://claude.ai"},
+  {title:"Google Gemini", category:"AI Tools", icon:"spark", tone:"blue",
+   desc:"Google's AI for search, writing, images and everyday questions.",
+   keywords:"gemini google ai chat free assistant",
+   url:"https://gemini.google.com"},
+  {title:"Arena AI", category:"AI Tools", icon:"scale", tone:"purple",
+   desc:"Compare free AI models side by side and pick the best answer.",
+   keywords:"arena ai free models comparison compare chatbot lmsys",
+   url:"https://arena.ai/"},
+  {title:"Pinokio", category:"AI Tools", icon:"laptop", tone:"blue",
+   desc:"Run AI apps on your own computer, free. No coding setup headache.",
+   keywords:"pinokio run ai apps locally free computer install",
+   url:"https://pinokio.co/"},
+  {title:"Higgsfield AI", category:"AI Tools", icon:"film", tone:"pink",
+   desc:"Create AI videos with camera moves and effects for your reels.",
+   keywords:"higgsfield ai video reels effects camera free",
+   url:"https://higgsfield.ai/"},
+  {title:"Codex by OpenAI", category:"AI Tools", icon:"code", tone:"purple",
+   desc:"OpenAI's coding agent. This is what I use to build websites with AI.",
+   keywords:"codex openai coding agent build website programming",
+   url:"https://openai.com/codex/"}
+];
+
+var grid = document.getElementById('grid');
+var searchInput = document.getElementById('search');
+var clearBtn = document.getElementById('clearBtn');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var emptyText = document.getElementById('emptyText');
+var activeFilter = 'All';
+
+var openSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+var copySvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>';
+var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+
+function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+RESOURCES.forEach(function(r,i){
+  var card = document.createElement('article');
+  card.className = 'card raised' + (r.featured ? ' featured' : '');
+  card.dataset.index = i;
+  var actions = '';
+  if (r.prompt) {
+    actions = '<button class="btn btn-open" type="button" data-copy="'+i+'">'+copySvg+'<span>Copy prompt</span></button>';
+  } else {
+    actions = '<a class="btn btn-open" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+openSvg+'<span>Open</span></a>';
+  }
+  card.innerHTML =
+    '<div class="card-top"><div class="icon-well '+r.tone+'">'+ICONS[r.icon]+'</div><span class="tag">'+esc(r.category)+'</span></div>'+
+    '<h2>'+esc(r.title)+'</h2>'+
+    '<p class="desc">'+esc(r.desc)+'</p>'+
+    (r.prompt ? '<div class="prompt-text inset">'+esc(r.prompt)+'</div>' : '')+
+    '<div class="card-actions">'+actions+'</div>';
+  grid.appendChild(card);
+});
+
+function applyFilter(){
+  var q = searchInput.value.trim().toLowerCase();
+  var terms = q.split(/\s+/).filter(Boolean);
+  var shown = 0;
+  Array.prototype.forEach.call(grid.children, function(card){
+    var r = RESOURCES[+card.dataset.index];
+    var hay = (r.title+' '+r.category+' '+r.desc+' '+r.keywords).toLowerCase();
+    var matchCat = activeFilter === 'All' || r.category === activeFilter;
+    var matchQ = terms.every(function(t){ return hay.indexOf(t) !== -1; });
+    var show = matchCat && matchQ;
+    card.classList.toggle('hidden', !show);
+    if (show) shown++;
+  });
+  clearBtn.classList.toggle('show', q.length > 0);
+  countEl.textContent = shown === RESOURCES.length && !q && activeFilter==='All'
+    ? RESOURCES.length + ' resources · anni okka chota'
+    : shown + (shown === 1 ? ' resource' : ' resources') + ' found';
+  emptyEl.classList.toggle('show', shown === 0);
+  if (shown === 0) {
+    emptyText.textContent = activeFilter === 'Guides' && !q
+      ? 'Guides are coming soon. Till then, check the prompts, tools and videos.'
+      : 'No resource matches that search yet. Try a shorter word, or see everything again.';
+  }
+}
+
+searchInput.addEventListener('input', applyFilter);
+clearBtn.addEventListener('click', function(){ searchInput.value=''; applyFilter(); searchInput.focus(); });
+
+Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(chip){
+  chip.addEventListener('click', function(){
+    activeFilter = chip.dataset.filter;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
+      c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+    });
+    applyFilter();
+  });
+});
+
+document.getElementById('resetBtn').addEventListener('click', function(){
+  searchInput.value = '';
+  activeFilter = 'All';
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
+    c.setAttribute('aria-pressed', c.dataset.filter === 'All' ? 'true' : 'false');
+  });
+  applyFilter();
+});
+
+/* copy prompt */
+grid.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  var text = RESOURCES[+btn.dataset.copy].prompt;
+  function done(){
+    btn.classList.add('copied');
+    btn.innerHTML = checkSvg + '<span>Copied!</span>';
+    setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = copySvg + '<span>Copy prompt</span>'; }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(err) {}
+    document.body.removeChild(ta);
+  }
+});
+
+/* soft 3D tilt (pointer devices only) */
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  Array.prototype.forEach.call(grid.children, function(card){
+    card.addEventListener('pointermove', function(e){
+      var rect = card.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - .5;
+      var y = (e.clientY - rect.top) / rect.height - .5;
+      card.style.transform = 'rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-3px)';
+    });
+    card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+  });
+}
+
+applyFilter();
+</script>
+</body>
+</html>
