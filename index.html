@@ -157,21 +157,21 @@ h1{margin:0 0 14px;font-size:clamp(32px,7vw,46px);line-height:1.15;font-weight:8
 .btn svg{width:16px;height:16px;flex:none}
 .btn.copied{background:#15803d;color:#fff}
 
-/* 3D collection */
-.collection{margin-top:48px}
-.collection-head{max-width:640px;margin-bottom:18px}
-.collection-head h2{margin:0 0 8px;font-size:clamp(24px,5vw,32px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
-.collection-head p{margin:0;font-size:16px;color:var(--muted)}
-.collection-scroll{
-  max-height:720px;overflow-y:auto;overscroll-behavior:contain;
-  padding:18px;border:1px solid var(--border);border-radius:16px;
-  background:var(--accent-soft);
-  scrollbar-width:thin;scrollbar-color:var(--accent) transparent;
+/* 3D Website Building Kit card */
+.kit-card{grid-column:1/-1}
+.kit-card h2{font-size:22px}
+.kit-card p.desc{flex:none;max-width:640px}
+.kit-card .btn{align-self:flex-start;width:auto;min-width:min(280px,100%);padding:12px 28px}
+.kit-links{
+  margin:6px 0 0;padding-left:28px;
+  font-size:14px;line-height:2;color:var(--muted);
 }
-.collection-scroll::-webkit-scrollbar{width:8px}
-.collection-scroll::-webkit-scrollbar-thumb{background:var(--accent);border-radius:999px}
-@media(max-width:639px){.collection-scroll{max-height:640px;padding:14px}}
-.collection.hidden{display:none}
+.kit-links li{padding-left:4px;overflow-wrap:anywhere;break-inside:avoid}
+.kit-links a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+.kit-links a:hover{text-decoration:underline}
+@media(min-width:720px){
+  .kit-links{columns:2;column-gap:44px}
+}
 
 /* Empty state and footer */
 .empty{
@@ -231,26 +231,11 @@ footer a:hover{text-decoration:underline}
     <button class="chip" type="button" data-filter="Prompts" aria-pressed="false">Prompts</button>
     <button class="chip" type="button" data-filter="AI Tools" aria-pressed="false">AI Tools</button>
     <button class="chip" type="button" data-filter="Videos" aria-pressed="false">Videos</button>
-    <button class="chip" type="button" data-filter="3D and WebGL" aria-pressed="false">3D and WebGL</button>
-    <button class="chip" type="button" data-filter="Animation" aria-pressed="false">Animation</button>
-    <button class="chip" type="button" data-filter="Video and Motion" aria-pressed="false">Video and Motion</button>
-    <button class="chip" type="button" data-filter="Skills" aria-pressed="false">Skills</button>
-    <button class="chip" type="button" data-filter="Docs and Tools" aria-pressed="false">Docs and Tools</button>
   </nav>
 
   <p class="count" id="count" role="status"></p>
 
   <section class="grid" id="grid" aria-label="Resources"></section>
-
-  <section class="collection" id="collection" aria-label="3D Website Building Resources">
-    <div class="collection-head">
-      <h2>3D Website Building Resources</h2>
-      <p>All the libraries, tools and docs I used to build 3D websites. Scroll inside this box to see everything, or use search and filters above.</p>
-    </div>
-    <div class="collection-scroll" tabindex="0" aria-label="Scrollable list of 3D website building resources">
-      <div class="grid" id="collectionGrid"></div>
-    </div>
-  </section>
 
   <div class="empty" id="empty">
     <h2>Nothing found</h2>
@@ -328,214 +313,66 @@ var RESOURCES = [
   {title:"Codex by OpenAI", category:"AI Tools", icon:"code",
    desc:"OpenAI's coding agent. This is what I use to build websites with AI.",
    keywords:"codex openai coding agent build website programming",
-   url:"https://openai.com/codex/"},
-
-  {title:"Three.js", category:"3D and WebGL", icon:"code",
-   desc:"The most popular library for making 3D scenes and websites in the browser.",
-   keywords:"three.js threejs 3d webgl javascript library github repo",
-   url:"https://github.com/mrdoob/three.js"},
-  {title:"Babylon.js", category:"3D and WebGL", icon:"code",
-   desc:"A powerful 3D engine for games and interactive scenes on the web.",
-   keywords:"babylon.js babylon 3d webgl game engine javascript github",
-   url:"https://github.com/BabylonJS/Babylon.js"},
-  {title:"PlayCanvas Engine", category:"3D and WebGL", icon:"code",
-   desc:"An open source 3D game engine that runs fast in the browser.",
-   keywords:"playcanvas engine 3d webgl game javascript github",
-   url:"https://github.com/playcanvas/engine"},
-  {title:"OGL", category:"3D and WebGL", icon:"code",
-   desc:"A small and simple WebGL library for custom 3D and shader effects.",
-   keywords:"ogl webgl 3d shaders small library javascript github",
-   url:"https://github.com/oframe/ogl"},
-  {title:"WebGPU Samples", category:"3D and WebGL", icon:"code",
-   desc:"Official examples that show what WebGPU can do in the browser.",
-   keywords:"webgpu samples examples 3d gpu graphics browser github",
-   url:"https://github.com/webgpu/webgpu-samples"},
-  {title:"React Spline", category:"3D and WebGL", icon:"code",
-   desc:"Add interactive 3D scenes made in Spline to your React website.",
-   keywords:"react spline 3d interactive scene website github",
-   url:"https://github.com/splinetool/react-spline"},
-  {title:"React Three Fiber", category:"3D and WebGL", icon:"code",
-   desc:"Build Three.js 3D scenes using React components.",
-   keywords:"react three fiber r3f three.js 3d webgl github pmndrs",
-   url:"https://github.com/pmndrs/react-three-fiber"},
-  {title:"Drei", category:"3D and WebGL", icon:"code",
-   desc:"Ready made helpers and components for React Three Fiber projects.",
-   keywords:"drei react three fiber helpers components 3d github pmndrs",
-   url:"https://github.com/pmndrs/drei"},
-  {title:"React Three Rapier", category:"3D and WebGL", icon:"code",
-   desc:"Add real physics like gravity and collisions to your 3D React scenes.",
-   keywords:"react three rapier physics 3d gravity collisions github pmndrs",
-   url:"https://github.com/pmndrs/react-three-rapier"},
-  {title:"React Postprocessing", category:"3D and WebGL", icon:"code",
-   desc:"Add effects like bloom and blur to React Three Fiber scenes.",
-   keywords:"react postprocessing effects bloom blur 3d github pmndrs",
-   url:"https://github.com/pmndrs/react-postprocessing"},
-  {title:"Postprocessing", category:"3D and WebGL", icon:"code",
-   desc:"Visual effects library for Three.js, like glow, blur and film grain.",
-   keywords:"postprocessing effects three.js bloom glow 3d github pmndrs",
-   url:"https://github.com/pmndrs/postprocessing"},
-  {title:"React Three Next", category:"3D and WebGL", icon:"code",
-   desc:"A starter template for 3D websites with React, Three.js and Next.js.",
-   keywords:"react three next starter template 3d next.js github pmndrs",
-   url:"https://github.com/pmndrs/react-three-next"},
-  {title:"PixiJS", category:"3D and WebGL", icon:"code",
-   desc:"Fast 2D graphics and games in the browser using WebGL.",
-   keywords:"pixijs pixi 2d graphics games webgl animation github",
-   url:"https://github.com/pixijs/pixijs"},
-  {title:"p5.js", category:"3D and WebGL", icon:"code",
-   desc:"A friendly library for creative coding, art and interactive visuals.",
-   keywords:"p5.js p5 creative coding art visuals animation github processing",
-   url:"https://github.com/processing/p5.js"},
-  {title:"Model Viewer", category:"3D and WebGL", icon:"code",
-   desc:"Show 3D models on any web page with one simple tag from Google.",
-   keywords:"model viewer google 3d models gltf web component github",
-   url:"https://github.com/google/model-viewer"},
-  {title:"glTF Transform", category:"3D and WebGL", icon:"code",
-   desc:"Edit, compress and optimise 3D model files in glTF format.",
-   keywords:"gltf transform 3d models compress optimise edit github",
-   url:"https://github.com/donmccurdy/glTF-Transform"},
-  {title:"glTF Sample Assets", category:"3D and WebGL", icon:"code",
-   desc:"Free sample 3D models from Khronos for testing your projects.",
-   keywords:"gltf sample assets free 3d models khronos testing github",
-   url:"https://github.com/KhronosGroup/glTF-Sample-Assets"},
-  {title:"Meshoptimizer", category:"3D and WebGL", icon:"code",
-   desc:"Make 3D models smaller and faster to load on websites and games.",
-   keywords:"meshoptimizer 3d models compress optimise mesh github",
-   url:"https://github.com/zeux/meshoptimizer"},
-
-  {title:"GSAP", category:"Animation", icon:"spark",
-   desc:"The top animation library for smooth website and scroll animations.",
-   keywords:"gsap animation scroll javascript greensock github",
-   url:"https://github.com/greensock/GSAP"},
-  {title:"GSAP for React", category:"Animation", icon:"spark",
-   desc:"The official way to use GSAP animations inside React apps.",
-   keywords:"gsap react animation useGSAP greensock github",
-   url:"https://github.com/greensock/react"},
-  {title:"Motion", category:"Animation", icon:"spark",
-   desc:"Simple and powerful animations for React and JavaScript websites.",
-   keywords:"motion framer animation react javascript github",
-   url:"https://github.com/motiondivision/motion"},
-  {title:"Anime.js", category:"Animation", icon:"spark",
-   desc:"A lightweight library for smooth animations on web pages.",
-   keywords:"anime.js anime animation javascript lightweight github",
-   url:"https://github.com/juliangarnier/anime"},
-  {title:"Lenis", category:"Animation", icon:"spark",
-   desc:"Makes page scrolling feel smooth, like butter, on any website.",
-   keywords:"lenis smooth scroll scrolling animation website github darkroom",
-   url:"https://github.com/darkroomengineering/lenis"},
-  {title:"React Spring", category:"Animation", icon:"spark",
-   desc:"Natural spring based animations for React interfaces.",
-   keywords:"react spring animation physics ui github pmndrs",
-   url:"https://github.com/pmndrs/react-spring"},
-  {title:"Tween.js", category:"Animation", icon:"spark",
-   desc:"Simple tweening engine to animate values smoothly over time.",
-   keywords:"tween.js tween animation javascript simple github",
-   url:"https://github.com/tweenjs/tween.js"},
-  {title:"AutoAnimate", category:"Animation", icon:"spark",
-   desc:"Add smooth animations to lists and layouts with one line of code.",
-   keywords:"autoanimate auto animate list layout animation formkit github",
-   url:"https://github.com/formkit/auto-animate"},
-  {title:"Scrollama", category:"Animation", icon:"spark",
-   desc:"Trigger animations and steps as the user scrolls down the page.",
-   keywords:"scrollama scroll scrollytelling animation steps github",
-   url:"https://github.com/russellsamora/scrollama"},
-  {title:"Barba.js", category:"Animation", icon:"spark",
-   desc:"Smooth page transitions that make websites feel like apps.",
-   keywords:"barba.js barba page transitions animation website github",
-   url:"https://github.com/barbajs/barba"},
-  {title:"Lottie Web", category:"Animation", icon:"film",
-   desc:"Play After Effects animations on websites as small Lottie files.",
-   keywords:"lottie web animation after effects airbnb github",
-   url:"https://github.com/airbnb/lottie-web"},
-  {title:"dotLottie Web", category:"Animation", icon:"film",
-   desc:"The newer and faster player for Lottie animations on the web.",
-   keywords:"dotlottie lottie web animation player github lottiefiles",
-   url:"https://github.com/LottieFiles/dotlottie-web"},
-  {title:"Rive WASM", category:"Animation", icon:"film",
-   desc:"Play interactive Rive animations in the browser with WebAssembly.",
-   keywords:"rive wasm animation interactive webassembly github",
-   url:"https://github.com/rive-app/rive-wasm"},
-
-  {title:"Remotion", category:"Video and Motion", icon:"film",
-   desc:"Create real videos using React code instead of a video editor.",
-   keywords:"remotion video react code create videos github",
-   url:"https://github.com/remotion-dev/remotion"},
-  {title:"Motion Canvas", category:"Video and Motion", icon:"film",
-   desc:"Make animated explainer videos using TypeScript code.",
-   keywords:"motion canvas video animation explainer typescript github",
-   url:"https://github.com/motion-canvas/motion-canvas"},
-  {title:"Hyperframes", category:"Video and Motion", icon:"film",
-   desc:"A tool from HeyGen for making videos with code and AI.",
-   keywords:"hyperframes heygen video ai code github",
-   url:"https://github.com/heygen-com/hyperframes"},
-
-  {title:"GSAP Skills", category:"Skills", icon:"prompt",
-   desc:"Official GSAP skills that teach AI coding tools how to animate well.",
-   keywords:"gsap skills ai coding agent animation greensock github",
-   url:"https://github.com/greensock/gsap-skills"},
-  {title:"Three.js Skills", category:"Skills", icon:"prompt",
-   desc:"Skills that help AI coding tools build better Three.js 3D scenes.",
-   keywords:"threejs skills three.js ai coding agent 3d github",
-   url:"https://github.com/emiliodominguez/threejs-skills"},
-  {title:"Motion AI Kit", category:"Skills", icon:"prompt",
-   desc:"Motion tools and skills for building animations with AI help.",
-   keywords:"motion ai kit skills animation ai coding github",
-   url:"https://github.com/motiondivision/ai-kit"},
-  {title:"Motion Design Skill", category:"Skills", icon:"prompt",
-   desc:"A LottieFiles skill that helps AI create good motion design.",
-   keywords:"motion design skill lottiefiles ai animation github",
-   url:"https://github.com/LottieFiles/motion-design-skill"},
-
-  {title:"Three.js Website", category:"Docs and Tools", icon:"laptop",
-   desc:"The official Three.js website with docs, examples and downloads.",
-   keywords:"threejs.org three.js official docs website 3d",
-   url:"https://threejs.org/"},
-  {title:"Three.js Examples", category:"Docs and Tools", icon:"laptop",
-   desc:"Hundreds of live Three.js examples you can open and learn from.",
-   keywords:"three.js examples demos live 3d webgl learn",
-   url:"https://threejs.org/examples/"},
-  {title:"GSAP Website", category:"Docs and Tools", icon:"laptop",
-   desc:"The official GSAP website with docs, demos and downloads.",
-   keywords:"gsap.com gsap official docs animation website",
-   url:"https://gsap.com/"},
-  {title:"GSAP ScrollTrigger Docs", category:"Docs and Tools", icon:"laptop",
-   desc:"Official guide for scroll based animations with GSAP ScrollTrigger.",
-   keywords:"gsap scrolltrigger docs scroll animation guide",
-   url:"https://gsap.com/docs/v3/Plugins/ScrollTrigger/"},
-  {title:"Vite", category:"Docs and Tools", icon:"laptop",
-   desc:"A very fast build tool for modern websites and web apps.",
-   keywords:"vite build tool fast dev server website docs",
-   url:"https://vite.dev/"},
-  {title:"Node.js", category:"Docs and Tools", icon:"laptop",
-   desc:"Run JavaScript outside the browser for servers and tools.",
-   keywords:"node.js nodejs javascript server runtime docs",
-   url:"https://nodejs.org/"},
-  {title:"FFmpeg", category:"Docs and Tools", icon:"film",
-   desc:"The free tool to convert, compress and edit video and audio files.",
-   keywords:"ffmpeg video audio convert compress edit tool docs",
-   url:"https://ffmpeg.org/"},
-  {title:"Playwright", category:"Docs and Tools", icon:"laptop",
-   desc:"Automate and test websites in real browsers with code.",
-   keywords:"playwright testing automation browser website docs",
-   url:"https://playwright.dev/"},
-  {title:"GitHub", category:"Docs and Tools", icon:"code",
-   desc:"Store your code, share projects and host websites for free.",
-   keywords:"github code hosting git projects website",
-   url:"https://github.com/"},
-  {title:"Vercel", category:"Docs and Tools", icon:"laptop",
-   desc:"Deploy websites and web apps online in a few clicks.",
-   keywords:"vercel deploy hosting website publish online",
-   url:"https://vercel.com/"},
-  {title:"Palmo", category:"Docs and Tools", icon:"laptop",
-   desc:"Palmo website. Open it to see what they offer.",
-   keywords:"palmo palmo.co.in website",
-   url:"https://www.palmo.co.in/"}
+   url:"https://openai.com/codex/"}
 ];
 
+var KIT_LINKS = [
+  "https://github.com/mrdoob/three.js",
+  "https://github.com/BabylonJS/Babylon.js",
+  "https://github.com/playcanvas/engine",
+  "https://github.com/oframe/ogl",
+  "https://github.com/webgpu/webgpu-samples",
+  "https://github.com/splinetool/react-spline",
+  "https://github.com/pmndrs/react-three-fiber",
+  "https://github.com/pmndrs/drei",
+  "https://github.com/pmndrs/react-three-rapier",
+  "https://github.com/pmndrs/react-postprocessing",
+  "https://github.com/pmndrs/postprocessing",
+  "https://github.com/pmndrs/react-three-next",
+  "https://github.com/greensock/GSAP",
+  "https://github.com/greensock/react",
+  "https://github.com/motiondivision/motion",
+  "https://github.com/juliangarnier/anime",
+  "https://github.com/darkroomengineering/lenis",
+  "https://github.com/pmndrs/react-spring",
+  "https://github.com/tweenjs/tween.js",
+  "https://github.com/formkit/auto-animate",
+  "https://github.com/russellsamora/scrollama",
+  "https://github.com/barbajs/barba",
+  "https://github.com/pixijs/pixijs",
+  "https://github.com/processing/p5.js",
+  "https://github.com/airbnb/lottie-web",
+  "https://github.com/LottieFiles/dotlottie-web",
+  "https://github.com/rive-app/rive-wasm",
+  "https://github.com/google/model-viewer",
+  "https://github.com/donmccurdy/glTF-Transform",
+  "https://github.com/KhronosGroup/glTF-Sample-Assets",
+  "https://github.com/zeux/meshoptimizer",
+  "https://github.com/remotion-dev/remotion",
+  "https://github.com/motion-canvas/motion-canvas",
+  "https://github.com/heygen-com/hyperframes",
+  "https://github.com/greensock/gsap-skills",
+  "https://github.com/emiliodominguez/threejs-skills",
+  "https://github.com/motiondivision/ai-kit",
+  "https://github.com/LottieFiles/motion-design-skill",
+  "https://threejs.org/",
+  "https://threejs.org/examples/",
+  "https://gsap.com/",
+  "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+  "https://vite.dev/",
+  "https://nodejs.org/",
+  "https://ffmpeg.org/",
+  "https://playwright.dev/",
+  "https://github.com/",
+  "https://vercel.com/",
+  "https://www.palmo.co.in/"
+];
+
+var KIT_TITLE = "3D Website Building Kit";
+var KIT_DESC = "All the libraries, tools and docs I used to build 3D websites, in one place. Copy all 49 links with one tap, or open any link below.";
+var KIT_KEYWORDS = "3d website building kit resources three.js threejs gsap animation webgl webgpu react spline lottie rive remotion motion video skills docs tools github " + KIT_LINKS.join(" ");
+
 var grid = document.getElementById('grid');
-var collectionGrid = document.getElementById('collectionGrid');
-var collectionSection = document.getElementById('collection');
-var COLLECTION_CATS = ['3D and WebGL','Animation','Video and Motion','Skills','Docs and Tools'];
 var searchInput = document.getElementById('search');
 var clearBtn = document.getElementById('clearBtn');
 var countEl = document.getElementById('count');
@@ -561,28 +398,43 @@ RESOURCES.forEach(function(r,i){
     '<p class="desc">'+esc(r.desc)+'</p>'+
     (r.prompt ? '<div class="prompt-text">'+esc(r.prompt)+'</div>' : '')+
     '<div class="card-actions">'+action+'</div>';
-  if (COLLECTION_CATS.indexOf(r.category) !== -1) { collectionGrid.appendChild(card); }
-  else { grid.appendChild(card); }
+  grid.appendChild(card);
 });
+
+var kitCard = document.createElement('article');
+kitCard.className = 'card kit-card';
+kitCard.dataset.kit = '1';
+kitCard.innerHTML =
+  '<div class="card-top"><div class="icon">'+ICONS.code+'</div><span class="tag">49 links</span></div>'+
+  '<h2>'+esc(KIT_TITLE)+'</h2>'+
+  '<p class="desc">'+esc(KIT_DESC)+'</p>'+
+  '<button class="btn" type="button" data-copy-kit="1">'+copySvg+'<span>Copy all 49 links</span></button>'+
+  '<ol class="kit-links">' +
+  KIT_LINKS.map(function(url){
+    return '<li><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(url)+'</a></li>';
+  }).join('') +
+  '</ol>';
+grid.appendChild(kitCard);
 
 function applyFilter(){
   var q = searchInput.value.trim().toLowerCase();
   var terms = q.split(/\s+/).filter(Boolean);
   var shown = 0;
-  var collectionShown = 0;
-  var allCards = document.querySelectorAll('#grid .card, #collectionGrid .card');
-  Array.prototype.forEach.call(allCards, function(card){
-    var r = RESOURCES[+card.dataset.index];
-    var extra = COLLECTION_CATS.indexOf(r.category) !== -1
-      ? ' 3d website building resources webgl' : '';
-    var hay = (r.title+' '+r.category+' '+r.desc+' '+r.keywords+extra).toLowerCase();
-    var matchCat = activeFilter === 'All' || r.category === activeFilter;
+  Array.prototype.forEach.call(grid.querySelectorAll('.card'), function(card){
+    var matchCat, hay;
+    if (card.dataset.kit) {
+      matchCat = activeFilter === 'All';
+      hay = (KIT_TITLE+' '+KIT_DESC+' '+KIT_KEYWORDS).toLowerCase();
+    } else {
+      var r = RESOURCES[+card.dataset.index];
+      matchCat = activeFilter === 'All' || r.category === activeFilter;
+      hay = (r.title+' '+r.category+' '+r.desc+' '+r.keywords).toLowerCase();
+    }
     var matchQ = terms.every(function(t){ return hay.indexOf(t) !== -1; });
     var show = matchCat && matchQ;
     card.classList.toggle('hidden', !show);
-    if (show) { shown++; if (extra) collectionShown++; }
+    if (show) shown++;
   });
-  collectionSection.classList.toggle('hidden', collectionShown === 0);
   clearBtn.classList.toggle('show', q.length > 0);
   countEl.textContent = shown + (shown === 1 ? ' resource' : ' resources');
   emptyEl.classList.toggle('show', shown === 0);
@@ -606,14 +458,11 @@ document.getElementById('resetBtn').addEventListener('click', function(){
   setFilter('All');
 });
 
-grid.addEventListener('click', function(e){
-  var btn = e.target.closest('[data-copy]');
-  if (!btn) return;
-  var text = RESOURCES[+btn.dataset.copy].prompt;
+function copyText(text, btn, label){
   function done(){
     btn.classList.add('copied');
     btn.innerHTML = checkSvg + '<span>Copied</span>';
-    setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = copySvg + '<span>Copy prompt</span>'; }, 2200);
+    setTimeout(function(){ btn.classList.remove('copied'); btn.innerHTML = copySvg + '<span>'+label+'</span>'; }, 2200);
   }
   function fallback(){
     var ta = document.createElement('textarea');
@@ -625,6 +474,14 @@ grid.addEventListener('click', function(e){
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(fallback);
   } else { fallback(); }
+}
+
+grid.addEventListener('click', function(e){
+  var kitBtn = e.target.closest('[data-copy-kit]');
+  if (kitBtn) { copyText(KIT_LINKS.join('\n'), kitBtn, 'Copy all 49 links'); return; }
+  var btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  copyText(RESOURCES[+btn.dataset.copy].prompt, btn, 'Copy prompt');
 });
 
 applyFilter();
