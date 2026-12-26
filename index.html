@@ -172,6 +172,18 @@ h1{margin:0 0 14px;font-size:clamp(32px,7vw,46px);line-height:1.15;font-weight:8
 @media(min-width:720px){
   .kit-links{columns:2;column-gap:44px}
 }
+.kit-section{margin-top:10px}
+.kit-section h3{margin:0 0 8px;font-size:16px;font-weight:700}
+.kit-plain{margin:0;font-size:14.5px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
+.kit-list{
+  margin:0;padding-left:22px;
+  font-size:14px;line-height:2;color:var(--muted);
+}
+.kit-list li{padding-left:2px;overflow-wrap:anywhere;break-inside:avoid}
+@media(min-width:720px){
+  .kit-list{columns:2;column-gap:44px}
+  .kit-list.cols3{columns:3}
+}
 
 /* Empty state and footer */
 .empty{
@@ -372,6 +384,30 @@ var KIT_TITLE = "3D Website Building Kit";
 var KIT_DESC = "All the libraries, tools and docs I used to build 3D websites, in one place. Copy all 49 links with one tap, or open any link below.";
 var KIT_KEYWORDS = "3d website building kit resources three.js threejs gsap animation webgl webgpu react spline lottie rive remotion motion video skills docs tools github " + KIT_LINKS.join(" ");
 
+
+var VIDEO_KIT_TITLE = "Video Edit Kit";
+var VIDEO_KIT_DESC = "My Codex Video Kit in one place. 53 skill guides and 42 repositories, plus the apps, tools and models I use for video editing. Copy the full list with one tap.";
+var VIDEO_KIT_APPS = ["ArtCraft","CapCut","FilmCraft","Kdenlive","VLC"];
+var VIDEO_KIT_TOOLS = ["HyperFrames","Whisper","Motion libraries","FFmpeg","FilmCraft","Whisper base","Whisper small"];
+var VIDEO_KIT_REPOS = ["bang-motion","claude-drawing-skill","huashu-art-motion","vox-explainer-skill","animejs","auto-animate","babylon.js","barba","dotlottie-web","drei","gltf-sample-assets","gltf-transform","gsap","gsap-react","gsap-skills","hyperframes","lenis","lottie-web","meshoptimizer","model-viewer","motion","motion-ai-kit","motion-canvas","motion-design-skill","ogl","p5.js","pixijs","playcanvas","postprocessing","react-spring","react-three-fiber","react-three-next","react-three-postprocessing","react-three-rapier","remotion","rive-web","scrollama","spline-react","three.js","threejs-skills","tween.js","webgpu-samples"];
+var VIDEO_KIT_SKILLS = ["add-component","animate","css-spring","gsap-core","gsap-frameworks","gsap-performance","gsap-plugins","gsap-react","gsap-scrolltrigger","gsap-timeline","gsap-utils","hyperframes","hyperframes-cli","hyperframes-registry","imagegen","media-use","motion","motion-design","performance-audit","remotion-best-practices","reverse-any-video","style-sampling","threejs","threejs-animation","threejs-asset-pipeline","threejs-assets","threejs-fundamentals","threejs-geometry","threejs-interaction","threejs-lighting","threejs-loaders","threejs-materials","threejs-model-animate","threejs-model-customize","threejs-model-fix","threejs-model-generate","threejs-model-inspect","threejs-model-optimize","threejs-performance","threejs-physics","threejs-postprocessing","threejs-react-three-fiber","threejs-scene-doctor","threejs-scroll","threejs-shaders","threejs-splats","threejs-textures","threejs-upgrade","threejs-webxr","transition-preview","upgrade","video-understanding","web3d-model-viewer"];
+var VIDEO_KIT_KEYWORDS = "video edit kit codex video kit video editing capcut kdenlive vlc artcraft filmcraft hyperframes whisper ffmpeg motion libraries remotion gsap threejs skills repositories " + VIDEO_KIT_APPS.join(" ") + " " + VIDEO_KIT_TOOLS.join(" ") + " " + VIDEO_KIT_REPOS.join(" ") + " " + VIDEO_KIT_SKILLS.join(" ");
+var VIDEO_KIT_TEXT = [
+  "Video Edit Kit",
+  "Codex Video Kit",
+  "53 skill guides, 42 repositories",
+  "",
+  "Installed applications: " + VIDEO_KIT_APPS.join(", "),
+  "",
+  "Tools and models: " + VIDEO_KIT_TOOLS.join(", "),
+  "",
+  "Repositories:",
+  VIDEO_KIT_REPOS.join("\n"),
+  "",
+  "Skills:",
+  VIDEO_KIT_SKILLS.join("\n")
+].join("\n");
+
 var grid = document.getElementById('grid');
 var searchInput = document.getElementById('search');
 var clearBtn = document.getElementById('clearBtn');
@@ -416,13 +452,37 @@ kitCard.innerHTML =
   '</ol>';
 grid.appendChild(kitCard);
 
+var videoKitCard = document.createElement('article');
+videoKitCard.className = 'card kit-card';
+videoKitCard.dataset.videoKit = '1';
+function plainList(items, cls){
+  return '<ul class="kit-list'+(cls?' '+cls:'')+'">' + items.map(function(item){
+    return '<li>'+esc(item)+'</li>';
+  }).join('') + '</ul>';
+}
+videoKitCard.innerHTML =
+  '<div class="card-top"><div class="icon">'+ICONS.film+'</div><span class="tag">53 skills, 42 repos</span></div>'+
+  '<h2>'+esc(VIDEO_KIT_TITLE)+'</h2>'+
+  '<p class="desc">'+esc(VIDEO_KIT_DESC)+'</p>'+
+  '<button class="btn" type="button" data-copy-video-kit="1">'+copySvg+'<span>Copy full list</span></button>'+
+  '<div class="kit-section"><h3>Codex Video Kit</h3><p class="kit-plain">53 skill guides, 42 repositories</p></div>'+
+  '<div class="kit-section"><h3>Installed applications</h3><p class="kit-plain">'+esc(VIDEO_KIT_APPS.join(', '))+'</p></div>'+
+  '<div class="kit-section"><h3>Tools and models</h3><p class="kit-plain">'+esc(VIDEO_KIT_TOOLS.join(', '))+'</p></div>'+
+  '<div class="kit-section"><h3>Repositories</h3>'+plainList(VIDEO_KIT_REPOS)+'</div>'+
+  '<div class="kit-section"><h3>Skills</h3>'+plainList(VIDEO_KIT_SKILLS,'cols3')+'</div>';
+grid.appendChild(videoKitCard);
+
+
 function applyFilter(){
   var q = searchInput.value.trim().toLowerCase();
   var terms = q.split(/\s+/).filter(Boolean);
   var shown = 0;
   Array.prototype.forEach.call(grid.querySelectorAll('.card'), function(card){
     var matchCat, hay;
-    if (card.dataset.kit) {
+    if (card.dataset.videoKit) {
+      matchCat = activeFilter === 'All';
+      hay = (VIDEO_KIT_TITLE+' '+VIDEO_KIT_DESC+' '+VIDEO_KIT_KEYWORDS).toLowerCase();
+    } else if (card.dataset.kit) {
       matchCat = activeFilter === 'All';
       hay = (KIT_TITLE+' '+KIT_DESC+' '+KIT_KEYWORDS).toLowerCase();
     } else {
@@ -477,6 +537,8 @@ function copyText(text, btn, label){
 }
 
 grid.addEventListener('click', function(e){
+  var videoKitBtn = e.target.closest('[data-copy-video-kit]');
+  if (videoKitBtn) { copyText(VIDEO_KIT_TEXT, videoKitBtn, 'Copy full list'); return; }
   var kitBtn = e.target.closest('[data-copy-kit]');
   if (kitBtn) { copyText(KIT_LINKS.join('\n'), kitBtn, 'Copy all 49 links'); return; }
   var btn = e.target.closest('[data-copy]');
